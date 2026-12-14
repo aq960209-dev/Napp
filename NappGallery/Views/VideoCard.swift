@@ -1,5 +1,6 @@
 import AVFoundation
 import Combine
+import CoreMedia
 import Photos
 import SwiftUI
 

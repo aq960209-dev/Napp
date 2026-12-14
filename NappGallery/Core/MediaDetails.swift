@@ -42,9 +42,10 @@ enum MediaDetailsBuilder {
     static func build(item: MediaItem, isMotionPhoto: Bool) async -> MediaDetails {
         let asset = item.asset
         let resources = PHAssetResource.assetResources(for: asset)
-        let primary: PHAssetResource? = resources.first(where: {
+        var primary = resources.first(where: {
             $0.type == .photo || $0.type == .fullSizePhoto || $0.type == .video || $0.type == .fullSizeVideo
-        }) ?? resources.first
+        })
+        if primary == nil { primary = resources.first }
         let name = primary?.originalFilename ?? (item.isVideo ? "未命名视频" : "未命名图片")
 
         var rows: [DetailRow] = []

@@ -62,9 +62,9 @@ struct CardView: View {
         .background(Theme.card)
         .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
         .overlay(alignment: .topTrailing) {
-            if !preview, let onOpenDetails {
+            if !preview, let handler = onOpenDetails {
                 Button {
-                    onOpenDetails(item, infoFrame)
+                    handler(item, infoFrame)
                 } label: {
                     Image(systemName: "info")
                         .font(.system(size: 15, weight: .semibold))
@@ -124,7 +124,7 @@ struct LiveMotionView: View {
         .task(id: asset.localIdentifier) {
             if let existing = player {
                 // 复用已建好的播放器（避免每次重进都重新导出片段 + 重新起播）
-                existing.seek(to: .zero)
+                _ = await existing.seek(to: .zero)
                 existing.play()
                 return
             }

@@ -19,15 +19,6 @@ enum PhotoLibrary {
         }
     }
 
-    /// 弹出系统「选择更多照片」面板（.limited 状态下用）。
-    static func presentLimitedPicker() {
-        guard let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
-              let root = scene.windows.first(where: { $0.isKeyWindow })?.rootViewController else {
-            return
-        }
-        PHPhotoLibrary.shared().presentLimitedLibraryPicker(from: root)
-    }
-
     // MARK: - 取数据
 
     /// 取全部（按筛选）媒体，按拍摄时间倒序。
