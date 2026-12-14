@@ -1,0 +1,68 @@
+name: NappGallery
+options:
+  bundleIdPrefix: com.napp
+  deploymentTarget:
+    iOS: "18.0"
+  xcodeVersion: "16.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    SWIFT_STRICT_CONCURRENCY: minimal
+    IPHONEOS_DEPLOYMENT_TARGET: "18.0"
+    CODE_SIGN_STYLE: Automatic
+    CODE_SIGN_IDENTITY: "Apple Development"
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+
+targets:
+  NappGallery:
+    type: application
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - path: NappGallery
+        excludes:
+          - "Info.plist"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.napp.gallery
+        PRODUCT_NAME: NappGallery
+        MARKETING_VERSION: "2.1"
+        CURRENT_PROJECT_VERSION: "3"
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ENABLE_PREVIEWS: YES
+        SWIFT_EMIT_LOC_STRINGS: YES
+        GENERATE_INFOPLIST_FILE: NO
+    info:
+      path: NappGallery/Info.plist
+      properties:
+        CFBundleDisplayName: NAPP
+        CFBundleName: NappGallery
+        CFBundleShortVersionString: "2.1"
+        CFBundleIcons:
+          CFBundlePrimaryIcon:
+            CFBundleIconName: AppIcon
+        CFBundleVersion: "3"
+        # 下面两个是给第三方签名工具（爱思助手 / Sideloadly）看的：包本身必须是标准 iOS App 结构
+        CFBundlePackageType: APPL
+        CFBundleSupportedPlatforms:
+          - iPhoneOS
+        MinimumOSVersion: "18.0"
+        LSRequiresIPhoneOS: true
+        UIApplicationSupportsIndirectInputEvents: true
+        UIUserInterfaceStyle: Dark
+        UIStatusBarStyle: UIStatusBarStyleLightContent
+        UIViewControllerBasedStatusBarAppearance: false
+        UIRequiresFullScreen: true
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        NSPhotoLibraryUsageDescription: 需要读取相册，才能随机抽手机里的照片和视频来刷。所有内容都在本机处理。
+        NSPhotoLibraryAddUsageDescription: 左滑删除照片时，需要这个权限才能把照片移进「最近删除」。
+        NSPhotoLibraryPreventAutomaticLimitedAccessAlert: true
+        UILaunchScreen:
+          UIImageName: LaunchLogo
+          UIColorName: LaunchBackground
+
